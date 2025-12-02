@@ -143,25 +143,26 @@ namespace ATLASTests.Tests
         [Description("TC-012: Verificar que producto eliminado no se puede actualizar")]
         public void TC012_VerificarProductoEliminado_PruebaDeLimites()
         {
+            int id = 3;
             ReportHelper.CreateTest("TC-012: Producto Eliminado No Actualizable", "Verificar comportamiento al intentar actualizar producto eliminado");
 
             try
             {
                 // Usar un producto que sabemos que existe
-                string productToDelete = productsPage.GetProductNameById(5);
-                ReportHelper.LogInfo($"Paso 1: Identificar producto con ID 5: '{productToDelete}'");
-                Assert.IsTrue(productsPage.IsProductDisplayedInTable(productToDelete), "El producto ID 5 no está en la tabla");
+                string productToDelete = productsPage.GetProductNameById(id);
+                ReportHelper.LogInfo($"Paso 1: Identificar producto con ID {id}: '{productToDelete}'");
+                Assert.IsTrue(productsPage.IsProductDisplayedInTable(productToDelete), $"El producto ID {id} no está en la tabla");
                 string screenshot1 = DriverHelper.TakeScreenshot("TC012_Step1");
-                ReportHelper.AttachScreenshot(screenshot1, $"Producto ID 5 visible: {productToDelete}");
+                ReportHelper.AttachScreenshot(screenshot1, $"Producto ID {id} visible: {productToDelete}");
 
-                ReportHelper.LogInfo("Paso 2: Eliminar el producto con ID 5");
+                ReportHelper.LogInfo($"Paso 2: Eliminar el producto con ID {id}");
                 productsPage.DeleteProduct(productToDelete, true);
                 Thread.Sleep(3000);
                 string screenshot2 = DriverHelper.TakeScreenshot("TC012_Step2");
                 ReportHelper.AttachScreenshot(screenshot2, "Producto eliminado exitosamente");
 
                 ReportHelper.LogInfo("Paso 3: Intentar enviar PUT con ID eliminado (simulación)");
-                ReportHelper.LogInfo("Nota: En un escenario real, se haría una solicitud HTTP PUT directa al endpoint /api/products/5");
+                ReportHelper.LogInfo($"Nota: En un escenario real, se haría una solicitud HTTP PUT directa al endpoint /api/products/{id}");
                 ReportHelper.LogInfo("El backend debería retornar error 404: 'Producto no encontrado'");
                 string screenshot3 = DriverHelper.TakeScreenshot("TC012_Step3");
                 ReportHelper.AttachScreenshot(screenshot3, "Simulación de intento de actualización con ID inexistente");

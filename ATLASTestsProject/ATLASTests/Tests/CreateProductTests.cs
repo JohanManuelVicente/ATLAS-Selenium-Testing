@@ -14,7 +14,7 @@ namespace ATLASTests.Tests
     {
         private LoginPage loginPage;
         private ProductsPage productsPage;
-        private string baseUrl = "http://localhost:3000/login.html"; // Cambia según tu URL
+        private string baseUrl = "http://localhost:3000/login.html"; 
 
         [OneTimeSetUp]
         public void OneTimeSetup()
@@ -35,10 +35,8 @@ namespace ATLASTests.Tests
 
             // Login previo para acceder al panel admin
             loginPage.Login("admin", "admin123");
-            Thread.Sleep(3000); // ← Aumenté el tiempo de espera
-
-            // ⚠️ AGREGAR ESTA LÍNEA:
-            productsPage.NavigateToProductsTab(); // ← ESTO ES LO QUE FALTABA
+            Thread.Sleep(3000); 
+            productsPage.NavigateToProductsTab(); 
         }
 
         [Test, Order(1)]

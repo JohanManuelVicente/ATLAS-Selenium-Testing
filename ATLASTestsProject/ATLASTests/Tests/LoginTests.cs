@@ -13,7 +13,7 @@ namespace ATLASTests.Tests
     public class LoginTests
     {
         private LoginPage loginPage;
-        private string baseUrl = "http://localhost:3000/login.html"; // Cambia según tu URL
+        private string baseUrl = "http://localhost:3000/login.html"; 
 
         [OneTimeSetUp]
         public void OneTimeSetup()

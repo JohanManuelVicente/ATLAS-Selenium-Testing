@@ -16,8 +16,7 @@ namespace ATLASTests.Pages
         private By errorMessage = By.Id("errorMessage");
 
         // Después del login exitoso, verificamos que estamos en index.html
-        // Ya no buscamos "admin-panel" porque no existe en tu HTML
-        // En su lugar, verificamos elementos que SÍ existen en index.html
+        
         private By mainContainer = By.ClassName("main-container");
         private By headerElement = By.ClassName("header");
         private By mapSection = By.ClassName("map-section");

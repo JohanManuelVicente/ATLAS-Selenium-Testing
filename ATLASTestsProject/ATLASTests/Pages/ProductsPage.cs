@@ -11,24 +11,22 @@ namespace ATLASTests.Pages
         private IWebDriver driver;
         private WebDriverWait wait;
 
-        // Locators - CORREGIDOS según tu index.html
-
         // Botones principales
-        private By addProductButton = By.Id("addProductBtn"); // ✅ CORREGIDO: era btnNuevoProducto
+        private By addProductButton = By.Id("addProductBtn"); 
 
         // Modal de producto
         private By productModal = By.Id("productModal");
-        private By productNameInput = By.Id("productName"); // ✅ CORRECTO
-        private By productProvinceSelect = By.Id("productProvince"); // ✅ CORRECTO
-        private By productDescriptionInput = By.Id("productDescription"); // ✅ CORRECTO
-        private By saveProductButton = By.Id("saveProductBtn"); // ✅ CORREGIDO: era btnGuardar
+        private By productNameInput = By.Id("productName"); 
+        private By productProvinceSelect = By.Id("productProvince"); 
+        private By productDescriptionInput = By.Id("productDescription"); 
+        private By saveProductButton = By.Id("saveProductBtn"); 
 
         // Búsqueda y filtros
-        private By searchInput = By.Id("productSearchInput"); // ✅ CORREGIDO: era searchProduct
-        private By provinceFilter = By.Id("provinceFilterProducts"); // ✅ CORREGIDO: era filterProvince
+        private By searchInput = By.Id("productSearchInput"); 
+        private By provinceFilter = By.Id("provinceFilterProducts"); 
 
         // Tabla de productos
-        private By productsTable = By.Id("productsTableBody"); // ✅ CORREGIDO: era productsTable
+        private By productsTable = By.Id("productsTableBody"); 
 
         // Mensajes - tu app usa Toast de Bootstrap
         private By notificationToast = By.Id("notificationToast");
@@ -129,7 +127,7 @@ namespace ATLASTests.Pages
                 // Esperar a que las provincias se carguen (con timeout más largo)
                 Console.WriteLine("Esperando a que las provincias se carguen...");
 
-                var longWait = new WebDriverWait(driver, TimeSpan.FromSeconds(20)); // ← Aumentado a 20 segundos
+                var longWait = new WebDriverWait(driver, TimeSpan.FromSeconds(20)); 
 
                 bool provincesLoaded = longWait.Until(d => {
                     try
@@ -181,7 +179,7 @@ namespace ATLASTests.Pages
         {
             try
             {
-                // Esperar un momento adicional por si acaso
+                
                 System.Threading.Thread.Sleep(500);
 
                 var selectElement = new SelectElement(driver.FindElement(productProvinceSelect));
@@ -284,13 +282,12 @@ namespace ATLASTests.Pages
                     var swalContainer = driver.FindElement(By.ClassName("swal2-container"));
                     if (swalContainer.Displayed)
                     {
-                        Console.WriteLine("⚠️ SweetAlert de error detectado");
+                        Console.WriteLine("SweetAlert de error detectado");
 
-                        // ⚠️ IMPORTANTE: NO hacer click en OK aquí
                         // El test debe leer el mensaje primero
                         // Solo registramos que hay un error y salimos
 
-                        return; // Salir - el modal permanece abierto con el SweetAlert visible
+                        return;
                     }
                 }
                 catch
@@ -329,7 +326,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error en ClickSaveButton: {ex.Message}");
+                Console.WriteLine($" Error en ClickSaveButton: {ex.Message}");
                 throw new Exception($"No se pudo hacer click en 'Guardar': {ex.Message}");
             }
         }
@@ -354,7 +351,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ No se pudo obtener mensaje de SweetAlert: {ex.Message}");
+                Console.WriteLine($" No se pudo obtener mensaje de SweetAlert: {ex.Message}");
                 return "";
             }
         }
@@ -371,7 +368,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"⚠️ No se pudo cerrar SweetAlert: {ex.Message}");
+                Console.WriteLine($" No se pudo cerrar SweetAlert: {ex.Message}");
             }
         }
         public void CreateProduct(string name, string province, string description)
@@ -393,11 +390,11 @@ namespace ATLASTests.Pages
             {
                 Console.WriteLine($"Ingresando término de búsqueda: '{searchTerm}'");
 
-                var input = driver.FindElement(searchInput); // ← Cambiar searchInput por input
+                var input = driver.FindElement(searchInput); 
                 input.Clear();
                 input.SendKeys(searchTerm);
 
-                System.Threading.Thread.Sleep(800); // Esperar búsqueda automática
+                System.Threading.Thread.Sleep(800); 
 
                 Console.WriteLine("✓ Término de búsqueda ingresado");
             }
@@ -434,8 +431,7 @@ namespace ATLASTests.Pages
             select.dispatchEvent(event);
         ", selectElement);
 
-                System.Threading.Thread.Sleep(1000); // Esperar recarga
-
+                System.Threading.Thread.Sleep(1000); 
                 Console.WriteLine("✓ Filtro limpiado");
             }
             catch (Exception ex)
@@ -509,7 +505,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al contar productos: {ex.Message}");
+                Console.WriteLine($" Error al contar productos: {ex.Message}");
                 return 0;
             }
         }
@@ -685,7 +681,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al obtener último producto: {ex.Message}");
+                Console.WriteLine($"Error al obtener último producto: {ex.Message}");
                 throw;
             }
         }
@@ -716,7 +712,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error en scroll: {ex.Message}");
+                Console.WriteLine($"Error en scroll: {ex.Message}");
                 throw;
             }
         }
@@ -774,7 +770,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al hacer click en eliminar: {ex.Message}");
+                Console.WriteLine($" Error al hacer click en eliminar: {ex.Message}");
                 throw;
             }
         }
@@ -794,7 +790,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al confirmar eliminación: {ex.Message}");
+                Console.WriteLine($" Error al confirmar eliminación: {ex.Message}");
                 throw;
             }
         }
@@ -814,7 +810,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al cancelar eliminación: {ex.Message}");
+                Console.WriteLine($" Error al cancelar eliminación: {ex.Message}");
                 throw;
             }
         }
@@ -868,7 +864,7 @@ namespace ATLASTests.Pages
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error al buscar producto por ID: {ex.Message}");
+                Console.WriteLine($" Error al buscar producto por ID: {ex.Message}");
                 throw;
             }
         }
