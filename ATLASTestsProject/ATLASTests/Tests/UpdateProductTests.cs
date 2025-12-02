@@ -143,7 +143,7 @@ namespace ATLASTests.Tests
         [Description("TC-012: Verificar que producto eliminado no se puede actualizar")]
         public void TC012_VerificarProductoEliminado_PruebaDeLimites()
         {
-            int id = 3;
+            int id = 7;
             ReportHelper.CreateTest("TC-012: Producto Eliminado No Actualizable", "Verificar comportamiento al intentar actualizar producto eliminado");
 
             try
