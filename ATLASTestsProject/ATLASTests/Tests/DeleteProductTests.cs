@@ -132,7 +132,7 @@ namespace ATLASTests.Tests
         [Description("TC-015: Eliminar producto con ID específico")]
         public void TC015_EliminarProductoEspecifico_PruebaDeLimites()
         {
-            int id = 44;
+            int id = 38;
 
             ReportHelper.CreateTest($"TC-015: Eliminar Producto ID {id}", "Verificar que se puede eliminar un producto específico por ID");
 
